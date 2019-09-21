@@ -72,14 +72,14 @@ Notice that the least significant bytes come first. So if writing 8 bytes to vid
 
 This is the layout of the video RAM:
 
-| Name                   | Address Range | Size  | Remarks |
-|------------------------|---------------|-------|---------|
-| Reserved               | f570-ffff     | 2704  |         |
-| HUD Color Map          | f540-f56f     | 48    |         |
-| Sprite Color Map       | f510-f53f     | 48    |         |
-| Tile Color Map         | f4e0-f50f     | 48    |         |
-| HUD                    | eb80-f4df     | 2400  |         |
-| Sprites                | e580-eb7f     | 1536  |         |
-| Tiles                  | c000-e57f     | 9600  |         |
-| Sprite sheet           | 8000-bfff     | 16384 |         |
-| Tile sheet             | 0000-7fff     | 32768 |         |
+| Name                   | Address Range | Size  | Remarks                                   |
+|------------------------|---------------|-------|-------------------------------------------|
+| Reserved               | f570-ffff     | 2704  |                                           |
+| HUD Color Map          | f540-f56f     | 48    | 16 three byte entries                     |
+| Sprite Color Map       | f510-f53f     | 48    | 16 three byte entries                     |
+| Tile Color Map         | f4e0-f50f     | 48    | 16 three byte entries                     |
+| HUD                    | eb80-f4df     | 2400  | 1 screen, 1200 tiles                      |
+| Sprites                | e580-eb7f     | 1536  | 256 sprites, 6 byte entries               |
+| Tiles                  | c000-e57f     | 9600  | 4 screens, 1200 tile each, 2 byte entries |
+| Sprite sheet           | 8000-bfff     | 16384 | 128 sprites, 128 byte each                |
+| Tile sheet             | 0000-7fff     | 32768 | 256 tiles, 128 byte each                  |
