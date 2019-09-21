@@ -1,0 +1,1 @@
+This is an emulator of the original KING16 computer. See [[specs]] for the details of the machine.
