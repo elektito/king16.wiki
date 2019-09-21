@@ -87,8 +87,12 @@ This is the layout of the video RAM:
 ### Tile sheet
 Contains 256 tile images. Each image is 8x8. Each pixel is 4 bits, so each byte contains two pixels. Pixels are stored top to bottom, left to right.
 
+This sheet is used both for the main tiles and the HUD tiles. The HUD tiles are interpreted slightly differently than normal tiles. A value of 0 for the color in particular, is taken to mean transparent. So only 15 actual colors can be used for HUD tiles.
+
 ### Sprite sheet
-Contains 128 sprite images. Each image is 8x8. Each pixel is 4 bits, so each byte contains two pixels. Pixels are stored top to bottom, left to right.
+Contains 128 sprite images. Each image is 8x8. Each pixel is 4 bits, so each byte contains two pixels. Pixels are stored top to bottom, left to right. 
+
+Although the colors used in a sprite are 4 bits, only 15 colors can be used. The value 0 for color means a transparent pixel.
 
 ### Tiles
 There can be four screens worth of tiles. Each tile is 8x8 so on a 320x240 screen we have 1200 sprites. The entries are from top to bottom, left to right. Each entry is two bytes. The first byte is an index to the tile sheet. The second byte contains the options bits as described in the following table:
@@ -130,3 +134,14 @@ The x and y coordinates are two byte values, but each is limited by the screen r
 | 5       | Reserved    |
 | 6       | Reserved    |
 | 7 (MSB) | Reserved    |
+
+## HUD
+The HUD is one screen worth of tiles, that is draw over every thing else on the screen. The tiles are indexed into the tile sheet. However, they are interpreted slightly differently. Similar to the sprites, the value 0 for a color is interpreted as transparent, so only 15 actual colors can be used.
+
+Each entry in this table is two bytes. The first byte is an index to the tile sheet. The second is the options which is interpreted exactly like the options described for tiles.
+
+## Color Maps
+
+Each color map is a 16 entry table. Each entry is three bytes, the first of which is for the color red, the second for green and the third for blue.
+
+For the HUD and sprite color maps, the entry 0 is ignored, since the value 0 in the sprites/HUD tiles is interpreted as transparent.
