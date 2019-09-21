@@ -15,3 +15,18 @@ The KING16 is a little-endian 16-bit computer with ~56K of main memory, 256 8KiB
 
 The range df00-dfff (256 bytes) is for memory-mapped peripherals. There can be 16 such peripherals, each with 16 bytes allocated. The first byte, is the identifier of the device, while the rest can be used for specific purposes of each device. The special value of 0 as the identifier, means the entry is not in use.
 
+## Video RAM Layout
+
+This is the layout of the video RAM:
+
+| Name                   | Address Range | Size  | Remarks |
+|------------------------|---------------|-------|---------|
+| Reserved               | f570-ffff     | 2704  |         |
+| HUD Color Map          | f540-f56f     | 48    |         |
+| Sprite Color Map       | f510-f53f     | 48    |         |
+| Tile Color Map         | f4e0-f50f     | 48    |         |
+| HUD                    | eb80-f4df     | 2400  |         |
+| Sprites                | e580-eb7f     | 1536  |         |
+| Tiles                  | c000-e57f     | 9600  |         |
+| Sprite sheet           | 8000-bfff     | 16384 |         |
+| Tile sheet             | 0000-7fff     | 32768 |         |
