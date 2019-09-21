@@ -83,3 +83,23 @@ This is the layout of the video RAM:
 | Tiles                  | c000-e57f     | 9600  | 4 screens, 1200 tile each, 2 byte entries |
 | Sprite sheet           | 8000-bfff     | 16384 | 128 sprite images, 128 byte each          |
 | Tile sheet             | 0000-7fff     | 32768 | 256 tile images, 128 byte each            |
+
+### Tile sheet
+Contains 256 tile images. Each image is 8x8. Each pixel is 4 bits, so each byte contains two pixels. Pixels are stored top to bottom, left to right.
+
+### Sprite sheet
+Contains 128 sprite images. Each image is 8x8. Each pixel is 4 bits, so each byte contains two pixels. Pixels are stored top to bottom, left to right.
+
+### Tiles
+There can be four screens worth of tiles. Each tile is 8x8 so on a 320x240 screen we have 1200 sprites. The entries are from top to bottom, left to right. Each entry is two bytes. The first byte is an index to the tile sheet. The second byte contains the options bits as described in the following table:
+
+| Bit #   | Description | 
+|---------|-------------|
+| 0 (LSB) | Visible     |
+| 1       | X Flipped   |
+| 2       | Y Flipped   |
+| 3       | Reserved    |
+| 4       | Reserved    |
+| 5       | Reserved    |
+| 6       | Reserved    |
+| 7 (MSB) | Reserved    |
