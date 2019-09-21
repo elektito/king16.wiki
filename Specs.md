@@ -103,3 +103,30 @@ There can be four screens worth of tiles. Each tile is 8x8 so on a 320x240 scree
 | 5       | Reserved    |
 | 6       | Reserved    |
 | 7 (MSB) | Reserved    |
+
+### Sprites
+There can be 256 sprites on screen. Each sprite entry is six bytes:
+
+| Byte # | Description           |
+|--------|-----------------------|
+| 0      | Index to sprite sheet |
+| 1      | X Coordinate (LSB)    |
+| 2      | X Coordinate (MSB)    |
+| 3      | Y Coordinate (LSB)    |
+| 4      | Y Coordinate (MSB)    |
+| 5      | Options               |
+
+The x and y coordinates are two byte values, but each is limited by the screen resolution, so x can be from 0 to 319 and y from 0 to 239.
+
+*Options* is a single byte similar to the one used for tiles:
+
+| Bit #   | Description | 
+|---------|-------------|
+| 0 (LSB) | Visible     |
+| 1       | X Flipped   |
+| 2       | Y Flipped   |
+| 3       | Reserved    |
+| 4       | Reserved    |
+| 5       | Reserved    |
+| 6       | Reserved    |
+| 7 (MSB) | Reserved    |
