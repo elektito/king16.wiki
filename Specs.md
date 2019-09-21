@@ -81,5 +81,5 @@ This is the layout of the video RAM:
 | HUD                    | eb80-f4df     | 2400  | 1 screen, 1200 tiles                      |
 | Sprites                | e580-eb7f     | 1536  | 256 sprites, 6 byte entries               |
 | Tiles                  | c000-e57f     | 9600  | 4 screens, 1200 tile each, 2 byte entries |
-| Sprite sheet           | 8000-bfff     | 16384 | 128 sprites, 128 byte each                |
-| Tile sheet             | 0000-7fff     | 32768 | 256 tiles, 128 byte each                  |
+| Sprite sheet           | 8000-bfff     | 16384 | 128 sprite images, 128 byte each          |
+| Tile sheet             | 0000-7fff     | 32768 | 256 tile images, 128 byte each            |
