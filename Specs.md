@@ -29,24 +29,44 @@ The range df00-dfff (256 bytes) is for memory-mapped IO. There can be 16 periphe
 
 The first entry in the IO area is guaranteed to be the video card. The Device ID for the video card is 1. The following table shows the outline of the IO area for the video card:
 
-| Byte      | Description   |
-|-----------|---------------|
-| 0 (df00)  | Device ID (1) |
-| 1 (df01)  | Options       |
-| 2 (df02)  | Operation     |
-| 3 (df03)  | Data (low)    |
-| 4 (df04)  | Data (high)   |
-| 5 (df05)  | Reserved      |
-| 6 (df06)  | Reserved      |
-| 7 (df07)  | Reserved      |
-| 8 (df08)  | Reserved      |
-| 9 (df09)  | Reserved      |
-| 10 (df0a) | Reserved      |
-| 11 (df0b) | Reserved      |
-| 12 (df0c) | Reserved      |
-| 13 (df0d) | Reserved      |
-| 14 (df0e) | Reserved      |
-| 15 (df0f) | Reserved      |
+| Byte      | Description    |
+|-----------|----------------|
+| 0 (df00)  | Device ID (1)  |
+| 1 (df01)  | Options        |
+| 2 (df02)  | Operation      |
+| 3 (df03)  | Address (Low)  |
+| 4 (df04)  | Address (High) |
+| 5 (df05)  | Reserved       |
+| 6 (df06)  | Reserved       |
+| 7 (df07)  | Reserved       |
+| 8 (df08)  | Data 0         |
+| 9 (df09)  | Data 1         |
+| 10 (df0a) | Data 2         |
+| 11 (df0b) | Data 3         |
+| 12 (df0c) | Data 4         |
+| 13 (df0d) | Data 5         |
+| 14 (df0e) | Data 6         |
+| 15 (df0f) | Data 7         |
+
+The *Options* byte is used for setting the options of the current operation. At the moment only the least significant bit is used. This bit determines the auto-increment behavior. If set, after a read or write operation, the address is incremented by the size of the read/write operation.
+
+The *address* bytes determine the location of the video RAM that is going to be affected by the operation.
+
+The *operation* byte determines the operation that is requested. Possible values:
+
+| Value | Operation     |
+|-------|---------------|
+| 0     | No Operation  |
+| 1     | Write 1 Byte  |
+| 2     | Write 2 Bytes |
+| 3     | Write 8 Bytes |
+| 4     | Read 1 Byte   |
+| 5     | Read 2 Bytes  |
+| 6     | Read 8 Bytes  |
+
+The data read during the read operation, or written during the write operation is read from/written to the data bytes (8-15). A one byte operation, only uses data 0, a two byte operation uses data 0-1, and an eight byte operation uses data 0-7.
+
+Notice that the least significant bytes come first. So if writing 8 bytes to video address 0x1000 is requested, data 0 is written to 0x1000, data 1 to 0x1001, data 2 to 0x1002 and so on.
 
 ## Video RAM Layout
 
