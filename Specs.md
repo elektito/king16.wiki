@@ -11,4 +11,4 @@ The KING16 is a little-endian 16-bit computer with 64K of main memory and 64K of
 | Reserved               | fc00-fdff     | 512  |         |
 | ROM                    | e000-fbff     | 7168 |         |
 | RAM                    | 0000-dfff     |      |         |
-|------------------------|---------------|------|---------|
+
