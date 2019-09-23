@@ -144,3 +144,97 @@ Addressing modes:
 |----------|----------------|--------|------|
 | Relative | BVS $20        | 1E     | 2    |
 
+## CLC
+Clear Carry flag.
+
+Addressing modes:
+
+| Mode     | Syntax         | Opcode | Size |
+|----------|----------------|--------|------|
+| Implied  | CLC            | 1F     | 1    |
+
+## CLI
+Clear Interrupt Disabled bit.
+
+Addressing modes:
+
+| Mode     | Syntax         | Opcode | Size |
+|----------|----------------|--------|------|
+| Implied  | CLI            | 20     | 1    |
+
+## CLV
+Clear Overflow flag.
+
+Addressing modes:
+
+| Mode     | Syntax         | Opcode | Size |
+|----------|----------------|--------|------|
+| Implied  | CLV            | 21     | 1    |
+
+## CMP
+Compare memory value with "A". This instruction actually performs a subtraction (unsigned) but the result is ignored. Only status flags are affected.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Immediate             | CMP #value     | 22     | 3    |
+| Zero Page             | CMP $10        | 23     | 2    |
+| Zero Page Indexed (X) | CMP ($10), X   | 24     | 2    |
+| Absolute              | CMP $0800      | 25     | 3    |
+| Absolute Indexed (X)  | CMP ($0800), X | 26     | 3    |
+| Absolute Indexed (Y)  | CMP ($0800), Y | 27     | 3    |
+| Indexed Indirect (X)  | CMP ($0800,X)  | 28     | 3    |
+| Indirect Indexed (Y)  | CMP ($0800), Y | 29     | 3    |
+
+## CPX
+Compare memory value with the value of the X register.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Immediate             | CPX #value     | 2A     | 3    |
+| Zero Page             | CPX $10        | 2B     | 2    |
+| Absolute              | CPX $0800      | 2C     | 3    |
+
+## CPY
+Compare memory value with the value of the Y register.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Immediate             | CPY #value     | 2D     | 3    |
+| Zero Page             | CPY $10        | 2E     | 2    |
+| Absolute              | CPY $0800      | 2F     | 3    |
+
+## DEC
+Decrement memory value by one.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Zero Page             | DEC $10        | 30     | 2    |
+| Zero Page Indexed (X) | DEC ($10), X   | 31     | 2    |
+| Absolute              | DEC $0800      | 32     | 3    |
+| Absolute Indexed (X)  | DEC ($0800), X | 33     | 3    |
+
+## DEX
+Decrement the value of the X register by one.
+
+Addressing modes:
+
+| Mode    | Syntax     | Opcode | Size |
+|---------|------------|--------|------|
+| Implied | DEX        | 34     | 1    |
+
+## DEY
+Decrement the value of the Y register by one.
+
+Addressing modes:
+
+| Mode    | Syntax     | Opcode | Size |
+|---------|------------|--------|------|
+| Implied | DEY        | 35     | 1    |
