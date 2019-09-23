@@ -51,7 +51,7 @@ Addressing modes:
 | Indirect Indexed (Y)  | AND ($0800), Y | 10     | 3    |
 
 ## ASL
-Shift value to left for one bit. The left-most bit is transferred to the C (carry) flag. Right most bit becomes zero. Result is written to accumulator.
+Shift value to left for one bit. The left-most bit is transferred to the C (carry) flag. Right most bit becomes zero.
 
 Addressing modes:
 
@@ -238,3 +238,214 @@ Addressing modes:
 | Mode    | Syntax     | Opcode | Size |
 |---------|------------|--------|------|
 | Implied | DEY        | 35     | 1    |
+
+## INC
+Increment memory value by one.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Zero Page             | INC $10        | 36     | 2    |
+| Zero Page Indexed (X) | INC ($10), X   | 37     | 2    |
+| Absolute              | INC $0800      | 38     | 3    |
+| Absolute Indexed (X)  | INC ($0800), X | 39     | 3    |
+
+## INX
+Increment the value of the X register by one.
+
+Addressing modes:
+
+| Mode    | Syntax     | Opcode | Size |
+|---------|------------|--------|------|
+| Implied | INX        | 3A     | 1    |
+
+## INY
+Increment the value of the Y register by one.
+
+Addressing modes:
+
+| Mode    | Syntax     | Opcode | Size |
+|---------|------------|--------|------|
+| Implied | INY        | 3B     | 1    |
+
+## JMP
+Jump to new location.
+
+Addressing modes:
+
+| Mode     | Syntax      | Opcode | Size |
+|----------|-------------|--------|------|
+| Absolute | JMP $0800   | 3C     | 3    |
+| Indirect | JMP ($0800) | 3D     | 3    |
+
+## JSR
+Jump to sub-routine. Jumps to the new location, saving the return address on the stack.
+
+Addressing modes:
+
+| Mode     | Syntax      | Opcode | Size |
+|----------|-------------|--------|------|
+| Absolute | JSR $0800   | 3E     | 3    |
+
+## LDA
+Load "A" with memory value.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Immediate             | LDA #value     | 3F     | 3    |
+| Zero Page             | LDA $10        | 40     | 2    |
+| Zero Page Indexed (X) | LDA ($10), X   | 41     | 2    |
+| Absolute              | LDA $0800      | 42     | 3    |
+| Absolute Indexed (X)  | LDA ($0800), X | 43     | 3    |
+| Absolute Indexed (Y)  | LDA ($0800), Y | 44     | 3    |
+| Indexed Indirect (X)  | LDA ($0800,X)  | 45     | 3    |
+| Indirect Indexed (Y)  | LDA ($0800), Y | 46     | 3    |
+
+## LDX
+Load the X register with memory value.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Immediate             | LDX #value     | 3F     | 3    |
+| Zero Page             | LDX $10        | 40     | 2    |
+| Zero Page Indexed (Y) | LDX ($10), Y   | 41     | 2    |
+| Absolute              | LDX $0800      | 42     | 3    |
+| Absolute Indexed (Y)  | LDX ($0800), Y | 44     | 3    |
+
+## LDY
+Load the Y register with memory value.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Immediate             | LDY #value     | 45     | 3    |
+| Zero Page             | LDY $10        | 46     | 2    |
+| Zero Page Indexed (X) | LDY ($10), X   | 47     | 2    |
+| Absolute              | LDY $0800      | 48     | 3    |
+| Absolute Indexed (X)  | LDY ($0800), X | 49     | 3    |
+
+## LSR
+Shift value to right for one bit. The right-most bit is transferred to the C (carry) flag. Left most bit becomes zero.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Accumulator           | LSR A          | 4A     | 1    |
+| Zero Page             | LSR $10        | 4B     | 2    |
+| Zero Page Indexed (X) | LSR ($10), X   | 4C     | 2    |
+| Absolute              | LSR $0800      | 4D     | 3    |
+| Absolute Indexed (X)  | LSR ($0800), X | 4E     | 3    |
+
+## NOP
+No operation.
+
+Addressing modes:
+
+| Mode    | Syntax     | Opcode | Size |
+|---------|------------|--------|------|
+| Implied | NOP        | 4F     | 1    |
+
+## ORA
+ORA memory value with "A".
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Immediate             | ORA #value     | 50     | 3    |
+| Zero Page             | ORA $10        | 51     | 2    |
+| Zero Page Indexed (X) | ORA ($10), X   | 52     | 2    |
+| Absolute              | ORA $0800      | 53     | 3    |
+| Absolute Indexed (X)  | ORA ($0800), X | 54     | 3    |
+| Absolute Indexed (Y)  | ORA ($0800), Y | 55     | 3    |
+| Indexed Indirect (X)  | ORA ($0800,X)  | 56     | 3    |
+| Indirect Indexed (Y)  | ORA ($0800), Y | 57     | 3    |
+
+## PHA
+Push "A" on stack.
+
+Addressing modes:
+
+| Mode    | Syntax     | Opcode | Size |
+|---------|------------|--------|------|
+| Implied | PHA        | 58     | 1    |
+
+## PHP
+Push processor status flags on stack.
+
+Addressing modes:
+
+| Mode    | Syntax     | Opcode | Size |
+|---------|------------|--------|------|
+| Implied | PHP        | 59     | 1    |
+
+## PLA
+Pull accumulator from stack.
+
+Addressing modes:
+
+| Mode    | Syntax     | Opcode | Size |
+|---------|------------|--------|------|
+| Implied | PLA        | 5A     | 1    |
+
+## PLP
+Pull processor status flags from stack.
+
+Addressing modes:
+
+| Mode    | Syntax     | Opcode | Size |
+|---------|------------|--------|------|
+| Implied | PLP        | 5B     | 1    |
+
+## ROL
+Shift value to left for one bit. The value of the carry bit is transferred to the right-most bit while the value of the left-most bit is transferred to the carry flag.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Accumulator           | ROL A          | 5C     | 1    |
+| Zero Page             | ROL $10        | 5D     | 2    |
+| Zero Page Indexed (X) | ROL ($10), X   | 5E     | 2    |
+| Absolute              | ROL $0800      | 5F     | 3    |
+| Absolute Indexed (X)  | ROL ($0800), X | 60     | 3    |
+
+## ROR
+Shift value to right for one bit. The value of the carry bit is transferred to the left-most bit while the value of the right-most bit is transferred to the carry flag.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Accumulator           | ROR A          | 61     | 1    |
+| Zero Page             | ROR $10        | 62     | 2    |
+| Zero Page Indexed (X) | ROR ($10), X   | 63     | 2    |
+| Absolute              | ROR $0800      | 64     | 3    |
+| Absolute Indexed (X)  | ROR ($0800), X | 65     | 3    |
+
+## RTI
+Return from interrupt routine. The values of the status register and program counter are restored from the stack.
+
+Addressing modes:
+
+| Mode    | Syntax       | Opcode | Size |
+|---------|--------------|--------|------|
+| Implied | RTI          | 66     | 1    |
+
+## RTS
+Return from sub-routine. The value program counter is restored from the stack.
+
+Addressing modes:
+
+| Mode    | Syntax       | Opcode | Size |
+|---------|--------------|--------|------|
+| Implied | RTI          | 67     | 1    |
+
+## XOR
