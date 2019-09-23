@@ -4,6 +4,7 @@ The KING16 CPU has four three 16-bit registers: A, X and Y. "A" is the accumulat
 
 The following addressing modes are supported:
 
+ - Implied: The address is implied by the instruction.
  - Register: The source and/or destination is a register.
  - Immediate: The source is an immediate value in the instruction.
  - Short Relative: The address is an 8-bit singed value relative to the branch instruction.
@@ -48,4 +49,98 @@ Addressing modes:
 | Absolute Indexed (Y)  | AND ($0800), Y | 0E     | 3    |
 | Indexed Indirect (X)  | AND ($0800,X)  | 0F     | 3    |
 | Indirect Indexed (Y)  | AND ($0800), Y | 10     | 3    |
+
+## ASL
+Shift value to left for one bit. The left-most bit is transferred to the C (carry) flag. Right most bit becomes zero. Result is written to accumulator.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Accumulator           | ASL A          | 11     | 1    |
+| Zero Page             | ASL $10        | 12     | 2    |
+| Zero Page Indexed (X) | ASL ($10), X   | 13     | 2    |
+| Absolute              | ASL $0800      | 14     | 3    |
+| Absolute Indexed (X)  | ASL ($0800), X | 15     | 3    |
+
+## BCC
+Branch on carry clear.
+
+Addressing modes:
+
+| Mode     | Syntax         | Opcode | Size |
+|----------|----------------|--------|------|
+| Relative | BCC $20        | 16     | 2    |
+
+## BCS
+Branch on carry set.
+
+Addressing modes:
+
+| Mode     | Syntax         | Opcode | Size |
+|----------|----------------|--------|------|
+| Relative | BCS $20        | 17     | 2    |
+
+## BEQ
+Branch on result zero.
+
+Addressing modes:
+
+| Mode     | Syntax         | Opcode | Size |
+|----------|----------------|--------|------|
+| Relative | BEQ $20        | 18     | 2    |
+
+## BMI
+Branch on result negative (minus).
+
+Addressing modes:
+
+| Mode     | Syntax         | Opcode | Size |
+|----------|----------------|--------|------|
+| Relative | BMI $20        | 19     | 2    |
+
+## BNE
+Branch on result not zero.
+
+Addressing modes:
+
+| Mode     | Syntax         | Opcode | Size |
+|----------|----------------|--------|------|
+| Relative | BNE $20        | 1A     | 2    |
+
+## BPL
+Branch on result positive (plus).
+
+Addressing modes:
+
+| Mode     | Syntax         | Opcode | Size |
+|----------|----------------|--------|------|
+| Relative | BPL $20        | 1B     | 2    |
+
+## BRK
+Break. Triggers an interrupt routine.
+
+Addressing modes:
+
+| Mode     | Syntax         | Opcode | Size |
+|----------|----------------|--------|------|
+| Implied  | BRK            | 1C     | 1    |
+
+## BVC
+Branch on overflow clear.
+
+Addressing modes:
+
+| Mode     | Syntax         | Opcode | Size |
+|----------|----------------|--------|------|
+| Relative | BVC $20        | 1D     | 2    |
+
+## BVS
+Branch on overflow set.
+
+Addressing modes:
+
+| Mode     | Syntax         | Opcode | Size |
+|----------|----------------|--------|------|
+| Relative | BVS $20        | 1E     | 2    |
 
