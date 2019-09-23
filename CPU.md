@@ -21,6 +21,7 @@ The following addressing modes are supported:
 Add memory value to "A", plus carry.
 
 Addressing modes:
+
 | Mode                  | Syntax         | Opcode | Size |
 |-----------------------|----------------|--------|------|
 | Immediate             | ADC #value     | 01     | 3    |
@@ -36,6 +37,7 @@ Addressing modes:
 AND memory value with "A".
 
 Addressing modes:
+
 | Mode                  | Syntax         | Opcode | Size |
 |-----------------------|----------------|--------|------|
 | Immediate             | AND #value     | 09     | 3    |
