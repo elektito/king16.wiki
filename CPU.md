@@ -28,6 +28,24 @@ The following addressing modes are supported:
  - Indexed Indirect: The X or Y register added to a 16-bit value in the instruction and used as an address.
  - Indirect Indexed: A 16-bit address is read from a specified location, then either X or Y is added to it and the result is used as an address.
 
+# Reset Procedure
+
+Upon receiving a reset singal, the processor performs the following:
+
+ - Initializes all registers to zero.
+ - Jumps to the address stored in the $defe (LSB) and $deff (MSB) locations.
+
+# Interrupt Procedure
+
+Upon receiving an interrupt signal or executing the BRK instruction, the processor performs the following:
+
+ - Current instruction execution is completed, and program counter is advanced.
+ - If the interrupt source is external (as opposed to a BRK instruction) and the I status flag is set, nothing is done.
+ - The address of the interrupt handler routine is read from $defc (LSB) and $defd (MSB) bytes.
+ - The current value of the program countered is pushed on the stack.
+ - The current value of the status register is pushed on the stack.
+ - A jump is executed to the interrupt handler routine.
+
 # Instruction Set
 
 ## ADC
