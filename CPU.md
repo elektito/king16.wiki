@@ -2,6 +2,18 @@
 
 The KING16 CPU has four three 16-bit registers: A, X and Y. "A" is the accumulator while X and Y are used for indexing. There's also a status register which can only be indirectly manipulated or read.
 
+The status register is 16 bits and has the following bits:
+
+(MSB) RRRRRRRR - NVRBRIZC (LSB)
+
+R: Reserved
+N: Negative
+V: Overflow
+B: Break. Set during interrupt handling, only if the interrupt was caused by a BRK instruction.
+I: Interrupts Disabled
+Z: Zero
+C: Carry
+
 The following addressing modes are supported:
 
  - Implied: The address is implied by the instruction.
@@ -34,6 +46,8 @@ Addressing modes:
 | Indexed Indirect (X)  | ADC ($0800,X)  | 07     | 3    |
 | Indirect Indexed (Y)  | ADC ($0800), Y | 08     | 3    |
 
+Status flags affected: N, Z, C, V
+
 ## AND
 AND memory value with "A".
 
@@ -50,6 +64,8 @@ Addressing modes:
 | Indexed Indirect (X)  | AND ($0800,X)  | 0F     | 3    |
 | Indirect Indexed (Y)  | AND ($0800), Y | 10     | 3    |
 
+Status flags affected: N, Z
+
 ## ASL
 Shift value to left for one bit. The left-most bit is transferred to the C (carry) flag. Right most bit becomes zero.
 
@@ -63,6 +79,8 @@ Addressing modes:
 | Absolute              | ASL $0800      | 14     | 3    |
 | Absolute Indexed (X)  | ASL ($0800), X | 15     | 3    |
 
+Status flags affected: N, Z, C
+
 ## BCC
 Branch on carry clear.
 
@@ -71,6 +89,8 @@ Addressing modes:
 | Mode     | Syntax         | Opcode | Size |
 |----------|----------------|--------|------|
 | Relative | BCC $20        | 16     | 2    |
+
+Status flags affected: (none)
 
 ## BCS
 Branch on carry set.
@@ -81,6 +101,8 @@ Addressing modes:
 |----------|----------------|--------|------|
 | Relative | BCS $20        | 17     | 2    |
 
+Status flags affected: (none)
+
 ## BEQ
 Branch on result zero.
 
@@ -89,6 +111,8 @@ Addressing modes:
 | Mode     | Syntax         | Opcode | Size |
 |----------|----------------|--------|------|
 | Relative | BEQ $20        | 18     | 2    |
+
+Status flags affected: (none)
 
 ## BMI
 Branch on result negative (minus).
@@ -99,6 +123,8 @@ Addressing modes:
 |----------|----------------|--------|------|
 | Relative | BMI $20        | 19     | 2    |
 
+Status flags affected: (none)
+
 ## BNE
 Branch on result not zero.
 
@@ -107,6 +133,8 @@ Addressing modes:
 | Mode     | Syntax         | Opcode | Size |
 |----------|----------------|--------|------|
 | Relative | BNE $20        | 1A     | 2    |
+
+Status flags affected: (none)
 
 ## BPL
 Branch on result positive (plus).
@@ -117,6 +145,8 @@ Addressing modes:
 |----------|----------------|--------|------|
 | Relative | BPL $20        | 1B     | 2    |
 
+Status flags affected: (none)
+
 ## BRK
 Break. Triggers an interrupt routine.
 
@@ -125,6 +155,8 @@ Addressing modes:
 | Mode     | Syntax         | Opcode | Size |
 |----------|----------------|--------|------|
 | Implied  | BRK            | 1C     | 1    |
+
+Status flags affected: I
 
 ## BVC
 Branch on overflow clear.
@@ -135,6 +167,8 @@ Addressing modes:
 |----------|----------------|--------|------|
 | Relative | BVC $20        | 1D     | 2    |
 
+Status flags affected: (none)
+
 ## BVS
 Branch on overflow set.
 
@@ -143,6 +177,8 @@ Addressing modes:
 | Mode     | Syntax         | Opcode | Size |
 |----------|----------------|--------|------|
 | Relative | BVS $20        | 1E     | 2    |
+
+Status flags affected: (none)
 
 ## CLC
 Clear Carry flag.
@@ -153,6 +189,8 @@ Addressing modes:
 |----------|----------------|--------|------|
 | Implied  | CLC            | 1F     | 1    |
 
+Status flags affected: C
+
 ## CLI
 Clear Interrupt Disabled bit.
 
@@ -162,6 +200,8 @@ Addressing modes:
 |----------|----------------|--------|------|
 | Implied  | CLI            | 20     | 1    |
 
+Status flags affected: I
+
 ## CLV
 Clear Overflow flag.
 
@@ -170,6 +210,8 @@ Addressing modes:
 | Mode     | Syntax         | Opcode | Size |
 |----------|----------------|--------|------|
 | Implied  | CLV            | 21     | 1    |
+
+Status flags affected: V
 
 ## CMP
 Compare memory value with "A". This instruction actually performs a subtraction (unsigned) but the result is ignored. Only status flags are affected.
@@ -187,6 +229,8 @@ Addressing modes:
 | Indexed Indirect (X)  | CMP ($0800,X)  | 28     | 3    |
 | Indirect Indexed (Y)  | CMP ($0800), Y | 29     | 3    |
 
+ Status flags affected: N, Z, C
+
 ## CPX
 Compare memory value with the value of the X register.
 
@@ -198,6 +242,8 @@ Addressing modes:
 | Zero Page             | CPX $10        | 2B     | 2    |
 | Absolute              | CPX $0800      | 2C     | 3    |
 
+Status flags affected: N, Z, C
+
 ## CPY
 Compare memory value with the value of the Y register.
 
@@ -208,6 +254,8 @@ Addressing modes:
 | Immediate             | CPY #value     | 2D     | 3    |
 | Zero Page             | CPY $10        | 2E     | 2    |
 | Absolute              | CPY $0800      | 2F     | 3    |
+
+Status flags affected: N, Z, C
 
 ## DEC
 Decrement memory value by one.
@@ -221,6 +269,8 @@ Addressing modes:
 | Absolute              | DEC $0800      | 32     | 3    |
 | Absolute Indexed (X)  | DEC ($0800), X | 33     | 3    |
 
+Status flags affected: N, Z
+
 ## DEX
 Decrement the value of the X register by one.
 
@@ -230,6 +280,8 @@ Addressing modes:
 |---------|------------|--------|------|
 | Implied | DEX        | 34     | 1    |
 
+Status flags affected: N, Z
+
 ## DEY
 Decrement the value of the Y register by one.
 
@@ -238,6 +290,8 @@ Addressing modes:
 | Mode    | Syntax     | Opcode | Size |
 |---------|------------|--------|------|
 | Implied | DEY        | 35     | 1    |
+
+Status flags affected: N, Z
 
 ## INC
 Increment memory value by one.
@@ -251,6 +305,8 @@ Addressing modes:
 | Absolute              | INC $0800      | 38     | 3    |
 | Absolute Indexed (X)  | INC ($0800), X | 39     | 3    |
 
+Status flags affected: N, Z
+
 ## INX
 Increment the value of the X register by one.
 
@@ -260,6 +316,8 @@ Addressing modes:
 |---------|------------|--------|------|
 | Implied | INX        | 3A     | 1    |
 
+Status flags affected: N, Z
+
 ## INY
 Increment the value of the Y register by one.
 
@@ -268,6 +326,8 @@ Addressing modes:
 | Mode    | Syntax     | Opcode | Size |
 |---------|------------|--------|------|
 | Implied | INY        | 3B     | 1    |
+
+Status flags affected: N, Z
 
 ## JMP
 Jump to new location.
@@ -279,6 +339,8 @@ Addressing modes:
 | Absolute | JMP $0800   | 3C     | 3    |
 | Indirect | JMP ($0800) | 3D     | 3    |
 
+Status flags affected: (none)
+
 ## JSR
 Jump to sub-routine. Jumps to the new location, saving the return address on the stack.
 
@@ -287,6 +349,8 @@ Addressing modes:
 | Mode     | Syntax      | Opcode | Size |
 |----------|-------------|--------|------|
 | Absolute | JSR $0800   | 3E     | 3    |
+
+Status flags affected: (none)
 
 ## LDA
 Load "A" with memory value.
@@ -304,6 +368,8 @@ Addressing modes:
 | Indexed Indirect (X)  | LDA ($0800,X)  | 45     | 3    |
 | Indirect Indexed (Y)  | LDA ($0800), Y | 46     | 3    |
 
+Status flags affected: N, Z
+
 ## LDX
 Load the X register with memory value.
 
@@ -316,6 +382,8 @@ Addressing modes:
 | Zero Page Indexed (Y) | LDX ($10), Y   | 41     | 2    |
 | Absolute              | LDX $0800      | 42     | 3    |
 | Absolute Indexed (Y)  | LDX ($0800), Y | 44     | 3    |
+
+Status flags affected: N, Z
 
 ## LDY
 Load the Y register with memory value.
@@ -330,6 +398,8 @@ Addressing modes:
 | Absolute              | LDY $0800      | 48     | 3    |
 | Absolute Indexed (X)  | LDY ($0800), X | 49     | 3    |
 
+Status flags affected: N, Z
+
 ## LSR
 Shift value to right for one bit. The right-most bit is transferred to the C (carry) flag. Left most bit becomes zero.
 
@@ -343,6 +413,8 @@ Addressing modes:
 | Absolute              | LSR $0800      | 4D     | 3    |
 | Absolute Indexed (X)  | LSR ($0800), X | 4E     | 3    |
 
+Status flags affected: Z, C
+
 ## NOP
 No operation.
 
@@ -351,6 +423,8 @@ Addressing modes:
 | Mode    | Syntax     | Opcode | Size |
 |---------|------------|--------|------|
 | Implied | NOP        | 4F     | 1    |
+
+Status flags affected: (none)
 
 ## ORA
 ORA memory value with "A".
@@ -368,6 +442,8 @@ Addressing modes:
 | Indexed Indirect (X)  | ORA ($0800,X)  | 56     | 3    |
 | Indirect Indexed (Y)  | ORA ($0800), Y | 57     | 3    |
 
+Status flags affected: N, Z
+
 ## PHA
 Push "A" on stack.
 
@@ -376,6 +452,8 @@ Addressing modes:
 | Mode    | Syntax     | Opcode | Size |
 |---------|------------|--------|------|
 | Implied | PHA        | 58     | 1    |
+
+Status flags affected: (none)
 
 ## PHP
 Push processor status flags on stack.
@@ -386,6 +464,8 @@ Addressing modes:
 |---------|------------|--------|------|
 | Implied | PHP        | 59     | 1    |
 
+Status flags affected: (none)
+
 ## PLA
 Pull accumulator from stack.
 
@@ -395,6 +475,8 @@ Addressing modes:
 |---------|------------|--------|------|
 | Implied | PLA        | 5A     | 1    |
 
+Status flags affected: N, Z
+
 ## PLP
 Pull processor status flags from stack.
 
@@ -403,6 +485,8 @@ Addressing modes:
 | Mode    | Syntax     | Opcode | Size |
 |---------|------------|--------|------|
 | Implied | PLP        | 5B     | 1    |
+
+Status flags affected: (from stack)
 
 ## ROL
 Shift value to left for one bit. The value of the carry bit is transferred to the right-most bit while the value of the left-most bit is transferred to the carry flag.
@@ -417,6 +501,8 @@ Addressing modes:
 | Absolute              | ROL $0800      | 5F     | 3    |
 | Absolute Indexed (X)  | ROL ($0800), X | 60     | 3    |
 
+Status flags affected: N, Z, C
+
 ## ROR
 Shift value to right for one bit. The value of the carry bit is transferred to the left-most bit while the value of the right-most bit is transferred to the carry flag.
 
@@ -430,6 +516,8 @@ Addressing modes:
 | Absolute              | ROR $0800      | 64     | 3    |
 | Absolute Indexed (X)  | ROR ($0800), X | 65     | 3    |
 
+Status flags affected: N, Z, C
+
 ## RTI
 Return from interrupt routine. The values of the status register and program counter are restored from the stack.
 
@@ -439,6 +527,8 @@ Addressing modes:
 |---------|--------------|--------|------|
 | Implied | RTI          | 66     | 1    |
 
+Status flags affected: (from stack)
+
 ## RTS
 Return from sub-routine. The value program counter is restored from the stack.
 
@@ -447,6 +537,8 @@ Addressing modes:
 | Mode    | Syntax       | Opcode | Size |
 |---------|--------------|--------|------|
 | Implied | RTI          | 67     | 1    |
+
+Status flags affected: (none)
 
 ## SBC
 Subtract memory value from "A", with borrow.
@@ -464,6 +556,8 @@ Addressing modes:
 | Indexed Indirect (X)  | SBC ($0800,X)  | 6E     | 3    |
 | Indirect Indexed (Y)  | SBC ($0800), Y | 6F     | 3    |
 
+Status flags affected: N, Z, C
+
 ## SEC
 Set Carry flag.
 
@@ -473,6 +567,8 @@ Addressing modes:
 |----------|----------------|--------|------|
 | Implied  | SEC            | 70     | 1    |
 
+Status flags affected: C
+
 ## SEI
 Set Interrupt Disabled bit.
 
@@ -481,6 +577,8 @@ Addressing modes:
 | Mode     | Syntax         | Opcode | Size |
 |----------|----------------|--------|------|
 | Implied  | SEI            | 71     | 1    |
+
+Status flags affected: I
 
 ## STA
 Store "A" in memory.
@@ -497,6 +595,8 @@ Addressing modes:
 | Indexed Indirect (X)  | STA ($0800,X)  | 77     | 3    |
 | Indirect Indexed (Y)  | STA ($0800), Y | 78     | 3    |
 
+Status flags affected: (none)
+
 ## STX
 Store "X" in memory.
 
@@ -507,6 +607,8 @@ Addressing modes:
 | Zero Page             | STX $10        | 79     | 2    |
 | Zero Page Indexed (Y) | STX ($10), Y   | 7A     | 2    |
 | Absolute              | STX $0800      | 7B     | 3    |
+
+Status flags affected: (none)
 
 ## STY
 Store "Y" in memory.
@@ -519,6 +621,8 @@ Addressing modes:
 | Zero Page Indexed (X) | STY ($10), X   | 7D     | 2    |
 | Absolute              | STY $0800      | 7E     | 3    |
 
+Status flags affected: (none)
+
 ## TAX
 Transfer "A" to "X".
 
@@ -527,6 +631,8 @@ Addressing modes:
 | Mode                | Syntax     | Opcode | Size |
 |---------------------|------------|--------|------|
 | Implied             | TAX        | 7F     | 1    |
+
+Status flags affected: N, Z
 
 ## TAY
 Transfer "A" to "Y".
@@ -537,6 +643,8 @@ Addressing modes:
 |---------------------|------------|--------|------|
 | Implied             | TAY        | 80     | 1    |
 
+Status flags affected: N, Z
+
 ## TSX
 Transfer stack pointer register to "X".
 
@@ -545,6 +653,8 @@ Addressing modes:
 | Mode                | Syntax     | Opcode | Size |
 |---------------------|------------|--------|------|
 | Implied             | TSX        | 81     | 1    |
+
+Status flags affected: N, Z
 
 ## TXA
 Transfer "X" to "A".
@@ -555,6 +665,8 @@ Addressing modes:
 |---------------------|------------|--------|------|
 | Implied             | TXA        | 82     | 1    |
 
+Status flags affected: N, Z
+
 ## TXS
 Transfer "X" to the stack pointer register.
 
@@ -564,6 +676,8 @@ Addressing modes:
 |---------------------|------------|--------|------|
 | Implied             | TXS        | 83     | 1    |
 
+Status flags affected: (none)
+
 ## TYA
 Transfer "Y" to "A".
 
@@ -572,6 +686,8 @@ Addressing modes:
 | Mode                | Syntax     | Opcode | Size |
 |---------------------|------------|--------|------|
 | Implied             | TYA        | 84     | 1    |
+
+Status flags affected: N, Z
 
 ## XOR
 XOR memory value with "A".
@@ -588,3 +704,5 @@ Addressing modes:
 | Absolute Indexed (Y)  | XOR ($0800), Y | 8A     | 3    |
 | Indexed Indirect (X)  | XOR ($0800,X)  | 8B     | 3    |
 | Indirect Indexed (Y)  | XOR ($0800), Y | 8C     | 3    |
+
+Status flags affected: N, Z
