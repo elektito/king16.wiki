@@ -581,10 +581,10 @@ Addressing modes:
 | Mode                  | Syntax         | Opcode | Size |
 |-----------------------|----------------|--------|------|
 | Immediate             | XOR #value     | 85     | 3    |
-| Zero Page             | XOR $10        | 0A     | 2    |
-| Zero Page Indexed (X) | XOR ($10), X   | 0B     | 2    |
-| Absolute              | XOR $0800      | 0C     | 3    |
-| Absolute Indexed (X)  | XOR ($0800), X | 0D     | 3    |
-| Absolute Indexed (Y)  | XOR ($0800), Y | 0E     | 3    |
-| Indexed Indirect (X)  | XOR ($0800,X)  | 0F     | 3    |
-| Indirect Indexed (Y)  | XOR ($0800), Y | 10     | 3    |
+| Zero Page             | XOR $10        | 86     | 2    |
+| Zero Page Indexed (X) | XOR ($10), X   | 87     | 2    |
+| Absolute              | XOR $0800      | 88     | 3    |
+| Absolute Indexed (X)  | XOR ($0800), X | 89     | 3    |
+| Absolute Indexed (Y)  | XOR ($0800), Y | 8A     | 3    |
+| Indexed Indirect (X)  | XOR ($0800,X)  | 8B     | 3    |
+| Indirect Indexed (Y)  | XOR ($0800), Y | 8C     | 3    |
