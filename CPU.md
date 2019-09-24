@@ -448,4 +448,143 @@ Addressing modes:
 |---------|--------------|--------|------|
 | Implied | RTI          | 67     | 1    |
 
+## SBC
+Subtract memory value from "A", with borrow.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Immediate             | SBC #value     | 68     | 3    |
+| Zero Page             | SBC $10        | 69     | 2    |
+| Zero Page Indexed (X) | SBC ($10), X   | 6A     | 2    |
+| Absolute              | SBC $0800      | 6B     | 3    |
+| Absolute Indexed (X)  | SBC ($0800), X | 6C     | 3    |
+| Absolute Indexed (Y)  | SBC ($0800), Y | 6D     | 3    |
+| Indexed Indirect (X)  | SBC ($0800,X)  | 6E     | 3    |
+| Indirect Indexed (Y)  | SBC ($0800), Y | 6F     | 3    |
+
+## SEC
+Set Carry flag.
+
+Addressing modes:
+
+| Mode     | Syntax         | Opcode | Size |
+|----------|----------------|--------|------|
+| Implied  | SEC            | 70     | 1    |
+
+## SEI
+Set Interrupt Disabled bit.
+
+Addressing modes:
+
+| Mode     | Syntax         | Opcode | Size |
+|----------|----------------|--------|------|
+| Implied  | SEI            | 71     | 1    |
+
+## STA
+Store "A" in memory.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Zero Page             | STA $10        | 72     | 2    |
+| Zero Page Indexed (X) | STA ($10), X   | 73     | 2    |
+| Absolute              | STA $0800      | 74     | 3    |
+| Absolute Indexed (X)  | STA ($0800), X | 75     | 3    |
+| Absolute Indexed (Y)  | STA ($0800), Y | 76     | 3    |
+| Indexed Indirect (X)  | STA ($0800,X)  | 77     | 3    |
+| Indirect Indexed (Y)  | STA ($0800), Y | 78     | 3    |
+
+## STX
+Store "X" in memory.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Zero Page             | STX $10        | 79     | 2    |
+| Zero Page Indexed (Y) | STX ($10), Y   | 7A     | 2    |
+| Absolute              | STX $0800      | 7B     | 3    |
+
+## STY
+Store "Y" in memory.
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Zero Page             | STY $10        | 7C     | 2    |
+| Zero Page Indexed (X) | STY ($10), X   | 7D     | 2    |
+| Absolute              | STY $0800      | 7E     | 3    |
+
+## TAX
+Transfer "A" to "X".
+
+Addressing modes:
+
+| Mode                | Syntax     | Opcode | Size |
+|---------------------|------------|--------|------|
+| Implied             | TAX        | 7F     | 1    |
+
+## TAY
+Transfer "A" to "Y".
+
+Addressing modes:
+
+| Mode                | Syntax     | Opcode | Size |
+|---------------------|------------|--------|------|
+| Implied             | TAY        | 80     | 1    |
+
+## TSX
+Transfer stack pointer register to "X".
+
+Addressing modes:
+
+| Mode                | Syntax     | Opcode | Size |
+|---------------------|------------|--------|------|
+| Implied             | TSX        | 81     | 1    |
+
+## TXA
+Transfer "X" to "A".
+
+Addressing modes:
+
+| Mode                | Syntax     | Opcode | Size |
+|---------------------|------------|--------|------|
+| Implied             | TXA        | 82     | 1    |
+
+## TXS
+Transfer "X" to the stack pointer register.
+
+Addressing modes:
+
+| Mode                | Syntax     | Opcode | Size |
+|---------------------|------------|--------|------|
+| Implied             | TXS        | 83     | 1    |
+
+## TYA
+Transfer "Y" to "A".
+
+Addressing modes:
+
+| Mode                | Syntax     | Opcode | Size |
+|---------------------|------------|--------|------|
+| Implied             | TYA        | 84     | 1    |
+
 ## XOR
+XOR memory value with "A".
+
+Addressing modes:
+
+| Mode                  | Syntax         | Opcode | Size |
+|-----------------------|----------------|--------|------|
+| Immediate             | XOR #value     | 85     | 3    |
+| Zero Page             | XOR $10        | 0A     | 2    |
+| Zero Page Indexed (X) | XOR ($10), X   | 0B     | 2    |
+| Absolute              | XOR $0800      | 0C     | 3    |
+| Absolute Indexed (X)  | XOR ($0800), X | 0D     | 3    |
+| Absolute Indexed (Y)  | XOR ($0800), Y | 0E     | 3    |
+| Indexed Indirect (X)  | XOR ($0800,X)  | 0F     | 3    |
+| Indirect Indexed (Y)  | XOR ($0800), Y | 10     | 3    |
