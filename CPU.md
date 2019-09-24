@@ -6,13 +6,13 @@ The status register is 16 bits and has the following bits:
 
 (MSB) RRRRRRRR - NVRBRIZC (LSB)
 
-R: Reserved
-N: Negative
-V: Overflow
-B: Break. Set during interrupt handling, only if the interrupt was caused by a BRK instruction.
-I: Interrupts Disabled
-Z: Zero
-C: Carry
+ - R: Reserved
+ - N: Negative
+ - V: Overflow
+ - B: Break. Set during interrupt handling, only if the interrupt was caused by a BRK instruction.
+ - I: Interrupts Disabled
+ - Z: Zero
+ - C: Carry
 
 The following addressing modes are supported:
 
