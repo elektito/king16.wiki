@@ -33,6 +33,7 @@ The following addressing modes are supported:
 Upon receiving a reset singal, the processor performs the following:
 
  - Initializes all registers to zero.
+ - Initializes stack pointer to $ddff (top of the RAM).
  - Jumps to $e000.
 
 # Interrupt Procedure
