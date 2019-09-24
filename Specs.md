@@ -8,9 +8,8 @@ The KING16 is a little-endian 16-bit computer with ~56K of main memory, 256 8KiB
 |---------------------------|---------------|-------|---------|
 | ROM                       | e000-ffff     | 8192  |         |
 | Memory-mapped Hardware    | df00-dfff     | 256   |         |
-| Start Address             | defe-deff     | 2     |         |
-| Interrupt Handler Address | defc-defd     | 2     |         |
-| Reserved                  | de00-deff     | 252   |         |
+| Interrupt Handler Address | defe-deff     | 2     |         |
+| Reserved                  | de00-defd     | 254   |         |
 | RAM                       | 0000-ddff     | 56832 |         |
 
 ## Memory-mapped IO
